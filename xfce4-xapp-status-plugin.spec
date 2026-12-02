@@ -19,11 +19,11 @@ BuildRequires:	pkgconfig
 BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	xapps-devel >= 1.8.7
 BuildRequires:	xfce4-panel-devel >= 4.12.2
-Requires:	glib2 >= 1:2.37.3
-Requires:	gtk+3 >= 3.3.16
-Requires:	json-glib >= 1.4.2
-Requires:	xapps >= 1.8.7
-Requires:	xfce4-panel >= 4.12.2
+Requires:	glib2%{?_isa} >= 1:2.37.3
+Requires:	gtk+3%{?_isa} >= 3.3.16
+Requires:	json-glib%{?_isa} >= 1.4.2
+Requires:	xapps%{?_isa} >= 1.8.7
+Requires:	xfce4-panel%{?_isa} >= 4.12.2
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -62,7 +62,7 @@ rm -rf $RPM_BUILD_ROOT
 %files -f %{name}.lang
 %defattr(644,root,root,755)
 %doc debian/changelog
-%attr(755,root,root) %{_libdir}/xfce4/panel/plugins/libxapp-status-plugin.so
+%{_libdir}/xfce4/panel/plugins/libxapp-status-plugin.so
 %{_datadir}/glib-2.0/schemas/org.x.apps.xfce4-status-plugin.gschema.xml
 %{_datadir}/xfce4-xapp-status-plugin
 %{_datadir}/xfce4/panel/plugins/xapp-status-plugin.desktop
